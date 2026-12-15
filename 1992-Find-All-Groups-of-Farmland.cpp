@@ -1,16 +1,29 @@
 class Solution {
 public:
-    int countTriplets(vector<int>& arr) {
-        int n = arr.size(), ans = 0;
+    vector<vector<int>> findFarmland(vector<vector<int>>& land) {
+        int m = land.size(), n = land[0].size();
+        vector<vector<int>> ans;
 
-        for (int i = 0; i < n; i++) {
-            int xr = 0;
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
 
-            for (int k = i; k < n; k++) {
-                xr ^= arr[k];
+                if (land[i][j] == 1) {
+                    int r = i, c = j;
 
-                if (xr == 0)
-                    ans += k - i;
+                    while (r + 1 < m && land[r + 1][j] == 1)
+                        r++;
+
+                    while (c + 1 < n && land[i][c + 1] == 1)
+                        c++;
+
+                    ans.push_back({i, j, r, c});
+
+                    for (int x = i; x <= r; x++) {
+                        for (int y = j; y <= c; y++) {
+                            land[x][y] = 0;
+                        }
+                    }
+                }
             }
         }
 
